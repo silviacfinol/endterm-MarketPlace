@@ -1,29 +1,19 @@
 'use client';
 
-import React, { useState, useContext } from 'react';
+import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '../context/AuthContext';
+import type { FormEvent } from 'react';
+import type { LoginResponse } from '../context/AuthContext';
+import { API_URL } from '../lib/api';
 
 //==============================
 // Interface for Login Response
 //==============================
 
-interface LoginResponse {
-    id: number;
-    username: string;
-    email: string;
-    firstName: string;
-    lastName: string;
-    gender: string;
-    image: string;
-    accessToken?: string;
-    token?: string;
-    message?: string;
-}
-
 export default function LoginPage() {
-    const [userInput, setUserInput] = useState('emilys');
-    const [passwordInput, setPasswordInput] = useState('emilyspass');
+    const [username, setUsername] = useState('');
+    const [passwordInput, setPasswordInput] = useState('');
     const [loading, setLoading] = useState<boolean>(false);
     const [errorMessage, setErrorMessage] = useState<string>('');
 
@@ -31,29 +21,33 @@ export default function LoginPage() {
     const router = useRouter();
 
     //Event handler for form submission
-    const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
+    const handleLogin = async (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         setErrorMessage('');
         setLoading(true);
 
         try {
-            const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'https://dummyjson.com';
-            const response = await fetch(`${baseUrl}/auth/login`, {
+            const response = await fetch(`${API_URL}/auth/login`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
-                    username: userInput,
+                    username: username,
                     password: passwordInput,
                 }),
             }); 
 
-            const data: LoginResponse = await response.json();
+            if (response.status === 400 || response.status === 401) {
+                throw new Error('Invalid username or password. Try again');
+            } 
 
             if (!response.ok) {
-                throw new Error(data.message || 'Login failed');
+                throw new Error('Unable to log in. Please try again.')
+
             }
+
+            const data: LoginResponse = await response.json();
             // Obtain token DummyJSON
-            const token = data.token || data.accessToken;
+            const token = data.accessToken;
 
             if (!token) {
                 throw new Error('Login response did not include an authentication token');
@@ -63,7 +57,15 @@ export default function LoginPage() {
             dispatch ({
                 type: 'LOGIN_SUCCESS',
                 payload: {
-                    user: data,
+                    user: {
+                        id: data.id,
+                        username: data.username,
+                        email: data.email,
+                        firstName: data.firstName,
+                        lastName: data.lastName,
+                        gender: data.gender,
+                        image: data.image,
+                    },
                     token: token,
                 },
             });
@@ -96,8 +98,9 @@ export default function LoginPage() {
                     <label className="block text-sm font-medium text-gray-700 mb-1">Username</label>
                     <input
                         type="text"
-                        value={userInput}
-                        onChange={(e) => setUserInput(e.target.value)}
+                        placeholder='Enter your username'
+                        value={username}
+                        onChange={(e) => setUsername(e.target.value)}
                         required
                         className="w-full px-3 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900"
                     />
@@ -106,6 +109,7 @@ export default function LoginPage() {
                     <label className="block text-sm font-medium text-gray-700 mb-1">Password</label>
                     <input
                         type="password"
+                        placeholder='Enter your password'
                         value={passwordInput}
                         onChange={(e) => setPasswordInput(e.target.value)}
                         required
