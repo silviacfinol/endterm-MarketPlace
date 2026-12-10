@@ -1,6 +1,8 @@
 'use client';
 
-import React, { createContext, useContext, useReducer, ReactNode } from 'react';
+import { useRouter } from 'next/router';
+import { createContext, useContext, useReducer } from 'react';
+import { ReactNode, Dispatch } from 'react';
 
 //==============================
 //   Data types (Auth state)
@@ -14,6 +16,11 @@ export interface User {
     lastName: string; 
     gender: string;
     image: string;
+}
+
+export interface LoginResponse extends User {
+    accessToken: string;
+    refreshToken: string;
 }
 
 export interface AuthState {
@@ -53,11 +60,7 @@ function authReducer(state: AuthState, action: AuthAction): AuthState {
                 token: action.payload.token,
             };
         case 'LOGOUT':
-            return {
-                isAuthenticated: false,
-                user: null,
-                token: null,
-            };
+            return initialState;
         default:
             return state;
     }
@@ -69,7 +72,7 @@ function authReducer(state: AuthState, action: AuthAction): AuthState {
 
 interface AuthContextType {
     state: AuthState;
-    dispatch: React.Dispatch<AuthAction>;
+    dispatch: Dispatch<AuthAction>;
     logout: () => void;
 }
 
@@ -100,7 +103,7 @@ export function AuthProvider({ children }: { children: ReactNode}) {
 export function useAuth() {
     const context = useContext(AuthContext);
     if (!context) {
-        throw new Error ('useAuth must be use in AuthProvider');
+        throw new Error ('useAuth must be used within AuthProvider');
     }
     return context;
 }
