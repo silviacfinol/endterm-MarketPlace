@@ -113,15 +113,14 @@ export default function ProductDetailClient({product}: Props) {
     }
     
     return (
-        <main className={styles.page}>
-            <Link href="/" className={styles.backLink}>
-                <span aria-hidden="true">←</span> Back to catalog
+        <main>
+            <Link href="/">
+                Back to catalog
             </Link>
 
-            <article className={styles.product}>
-                <div className={styles.media}>
+            <article>
+                <div>
                     <Image
-                        className={styles.thumbnail}
                         src={currentProduct.thumbnail}
                         alt={currentProduct.title}
                         width={300}
@@ -129,12 +128,12 @@ export default function ProductDetailClient({product}: Props) {
                     />
                 </div>
 
-                <div className={styles.summary}>
-                    <p className={styles.category}>{currentProduct.category.replaceAll("-", " ")}</p>
+                <div>
+                    <p>{currentProduct.category.replaceAll("-", " ")}</p>
                     <h1>{currentProduct.title}</h1>
-                    <p className={styles.price}>{priceFormatter.format(currentProduct.price)}</p>
-                    <p className={styles.description}>{currentProduct.description}</p>
-                    <dl className={styles.facts}>
+                    <p>{priceFormatter.format(currentProduct.price)}</p>
+                    <p>{currentProduct.description}</p>
+                    <dl>
                         <div>
                             <dt>Rating</dt>
                             <dd>{currentProduct.rating} / 5</dd>
@@ -148,10 +147,10 @@ export default function ProductDetailClient({product}: Props) {
             </article>
 
             {state.isAuthenticated && (
-                <section className={styles.editor} aria-labelledby="edit-product-title">
-                    <h2 id="edit-product-title">Edit product</h2>
-                    <form className={styles.form} onSubmit={handleUpdate}>
-                        <label className={styles.field}>
+                <section id="edit-product-title">
+                    <h2>Edit product</h2>
+                    <form onSubmit={handleUpdate}>
+                        <label>
                             Title
                             <input
                                 value={title}
@@ -160,7 +159,7 @@ export default function ProductDetailClient({product}: Props) {
                                 required
                             />
                         </label>
-                        <label className={styles.field}>
+                        <label>
                             Price
                             <input
                                 type="number"
@@ -172,17 +171,17 @@ export default function ProductDetailClient({product}: Props) {
                                 required
                             />
                         </label>
-                        <div className={styles.actions}>
-                            <button className={styles.save} type="submit" disabled={loading}>
+                        <div>
+                            <button type="submit" disabled={loading}>
                                 Save changes
                             </button>
-                            <button className={styles.delete} type="button" disabled={loading} onClick={handleDelete}>
+                            <button type="button" disabled={loading} onClick={handleDelete}>
                                 Delete product
                             </button>
                         </div>
                     </form>
-                    {error && <p className={styles.error} role="alert">{error}</p>}
-                    {message && <p className={styles.success} role="status">{message}</p>}
+                    {error && <p role="alert">{error}</p>}
+                    {message && <p role="status">{message}</p>}
                 </section>
             )}
         </main>
