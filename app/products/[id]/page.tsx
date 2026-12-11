@@ -10,7 +10,11 @@ type Props = {
 
 export default function ProductPage({ params }: Props) {
     return (
-        <Suspense fallback={<p>Loading product details...</p>}>
+        <Suspense fallback={
+            <main className="mx-auto w-full max-w-[82rem] px-4 sm:px-8 lg:px-12 grid gap-4 py-5 pb-12 sm:gap-5 sm:py-8 sm:pb-16">
+                <p className="market-status" role="status">Loading product details…</p>
+            </main>
+        }>
             <ProductDetails params={params} />
         </Suspense>
     )
