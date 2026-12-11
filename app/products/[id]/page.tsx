@@ -1,7 +1,7 @@
 import type { Product } from "@/app/types/products";
+import ProductDetailClient from "@/app/components/ProductDetailClient";
 import { API_URL } from "@/app/lib/api";
 import { notFound } from "next/navigation";
-import Image from "next/image";
 import { Suspense } from "react";
 
 type Props = {
@@ -33,22 +33,5 @@ async function ProductDetails({ params }: Props) {
 
     const product: Product = await response.json();
 
-    return (
-        <main>
-            <h1>{product.title}</h1>
-            <p>{product.description}</p>
-            <p>{product.category}</p>
-            <p>{product.price}</p>
-            <p>{product.rating}</p>
-            <p>{product.stock}</p>
-            <Image
-                src={product.thumbnail}
-                alt={product.title}
-                width={300}
-                height={300}
-            />
-        </main>
-    )
-
-
+    return <ProductDetailClient key={product.id} product={product} />;
 }
