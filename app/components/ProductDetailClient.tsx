@@ -7,7 +7,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { Product } from "../types/products";
 import { API_URL } from "../lib/api";
-import styles from "./ProductDetailClient.module.css";
+
 
 const priceFormatter = new Intl.NumberFormat("en-US", {
     style: "currency",
