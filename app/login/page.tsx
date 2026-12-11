@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '../context/AuthContext';
-import type { FormEvent } from 'react';
+import type { SubmitEvent } from 'react';
 import type { LoginResponse } from '../context/AuthContext';
 import { API_URL } from '../lib/api';
 
@@ -21,7 +21,7 @@ export default function LoginPage() {
     const router = useRouter();
 
     //Event handler for form submission
-    const handleLogin = async (e: FormEvent<HTMLFormElement>) => {
+    const handleLogin = async (e: SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
         setErrorMessage('');
         setLoading(true);
@@ -84,48 +84,39 @@ export default function LoginPage() {
 
     //render 
     return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100 p-4">
-        <div className="bg-white p-8 rounded shadow-md w-full max-w-md">
-            <h1 className="text-2xl font-bold mb-6 text-blue-600 text-center">Login</h1>
-
-            {errorMessage && (
-                <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4 text-sm">
-                    {errorMessage}
-                </div>
-            )}
-            <form onSubmit={handleLogin} className="space-y-4">
-                <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Username</label>
-                    <input
-                        type="text"
-                        placeholder='Enter your username'
-                        value={username}
-                        onChange={(e) => setUsername(e.target.value)}
-                        required
-                        className="w-full px-3 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900"
-                    />
-                </div>
-                <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Password</label>
-                    <input
-                        type="password"
-                        placeholder='Enter your password'
-                        value={passwordInput}
-                        onChange={(e) => setPasswordInput(e.target.value)}
-                        required
-                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900"
-                    />
-                </div>
-                <button
-                    type="submit"
-                    disabled={loading}
-                    className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-md transition duration-200 disabled:opacity-50 cursor-pointer"
-                >
-                    {loading ? 'Logging in...' : 'Login'}
-                </button>
-            </form>
-        </div>
-    </div>
+        <main className="mx-auto w-full max-w-md px-4 py-12 sm:py-20">
+            <section className="rounded-2xl border border-market-line bg-market-surface p-5 sm:p-7" aria-labelledby="sign-in-title">
+                <h1 className="mb-4 font-market-display text-2xl tracking-tight" id="sign-in-title">Sign in</h1>
+                <form onSubmit={handleLogin} className="grid gap-4">
+                    <label className="market-field">
+                        Username
+                        <input
+                            type="text"
+                            name="username"
+                            autoComplete="username"
+                            value={username}
+                            onChange={e => setUsername(e.target.value)}
+                            required
+                        />
+                    </label>
+                    <label className="market-field">
+                        Password
+                        <input
+                            type="password"
+                            name="password"
+                            autoComplete="current-password"
+                            value={passwordInput}
+                            onChange={e => setPasswordInput(e.target.value)}
+                            required
+                        />
+                    </label>
+                    <button className="market-button" type="submit" disabled={loading}>
+                        {loading ? 'Signing in…' : 'Sign in'}
+                    </button>
+                </form>
+                {errorMessage && <p className="market-status mt-4 border-market-clay/35 bg-market-clay-soft text-market-clay" role="alert">{errorMessage}</p>}
+            </section>
+        </main>
     );
 }
 

@@ -78,64 +78,95 @@ export default function ProductsListClient({ initialProducts }: Props) {
         });
     }, [products, search, category, minPrice, maxPrice]);
     return (
-        <section>
-            <input 
-                type="text"
-                placeholder="Search products"
-                value={search}
-                onChange={(event) => {
-                    setSearch(event.target.value);
-                    setHasInteracted(true);
-                    setLoading(true);
-                    setError(null);
-                }}
-            />
-            <p>You are searching for: {search}</p>
-            <select 
-                value={category}
-                onChange={event => {
-                    setCategory(event.target.value);
-                    setHasInteracted(true);
-                    setLoading(true);
-                    setError(null);
-                    }}>
-                <option value="">All categories</option>
-                <option value="beauty">Beauty</option>
-                <option value="fragrances">Fragrances</option>
-                <option value="furniture">Furniture</option>
-            </select>
-            <input 
-                type="number"
-                min="0"
-                placeholder="Minimum price"
-                value={minPrice}
-                onChange={event => {
-                    setMinPrice(event.target.value);
-                    setHasInteracted(true);
-                    setLoading(true);
-                    setError(null);
-                    }}
-            />
-            <input
-                type="number"
-                max="0"
-                placeholder="Maximum price"
-                value={maxPrice}
-                onChange={event => {
-                    setMaxPrice(event.target.value);
-                    setHasInteracted(true);
-                    setLoading(true);
-                    setError(null);
-                    }}
-            />
+        <section className="scroll-mt-5 pt-8 sm:pt-11" id="catalog" aria-labelledby="catalog-title">
+            <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h2 className="font-market-display text-3xl leading-tight tracking-tight sm:text-4xl" id="catalog-title">Products</h2>
+                {!loading && !error && (
+                    <p className="text-sm text-market-muted" role="status">
+                        {filteredProducts.length} {filteredProducts.length === 1 ? "product" : "products"}
+                    </p>
+                )}
+            </div>
 
-            {loading && <p>Loading products...</p>}
+            <fieldset className="mb-6 grid min-w-0 grid-cols-2 gap-3 rounded-2xl border border-market-line bg-market-surface p-3 sm:p-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,1.25fr)_minmax(0,.8fr)_minmax(0,.8fr)]">
+                <legend className="sr-only">Filter products</legend>
+                <label className="market-field col-span-2 md:col-span-1">
+                    Search
+                    <input
+                        type="search"
+                        placeholder="Search by name"
+                        value={search}
+                        onChange={event => {
+                            setSearch(event.target.value);
+                            setHasInteracted(true);
+                            setLoading(true);
+                            setError(null);
+                        }}
+                    />
+                </label>
+                <label className="market-field col-span-2 md:col-span-1">
+                    Category
+                    <select
+                        value={category}
+                        onChange={event => {
+                            setCategory(event.target.value);
+                            setHasInteracted(true);
+                            setLoading(true);
+                            setError(null);
+                        }}
+                    >
+                        <option value="">All categories</option>
+                        <option value="beauty">Beauty</option>
+                        <option value="fragrances">Fragrances</option>
+                        <option value="furniture">Furniture</option>
+                        <option value="groceries">Groceries</option>
+                    </select>
+                </label>
+                <label className="market-field">
+                    Min price
+                    <input
+                        type="number"
+                        min="0"
+                        step="0.01"
+                        placeholder="No minimum"
+                        value={minPrice}
+                        onChange={event => {
+                            setMinPrice(event.target.value);
+                            setHasInteracted(true);
+                            setLoading(true);
+                            setError(null);
+                        }}
+                    />
+                </label>
+                <label className="market-field">
+                    Max price
+                    <input
+                        type="number"
+                        min="0"
+                        step="0.01"
+                        placeholder="No maximum"
+                        value={maxPrice}
+                        onChange={event => {
+                            setMaxPrice(event.target.value);
+                            setHasInteracted(true);
+                            setLoading(true);
+                            setError(null);
+                        }}
+                    />
+                </label>
+            </fieldset>
 
-            {error && <p>{error}</p>}
-
-            {!loading && !error && filteredProducts.map((product) => (
-                <ProductCard key={product.id} product={product} />
-            ))}
+            {loading && <p className="market-status" role="status">Loading products…</p>}
+            {error && <p className="market-status border-market-clay/35 bg-market-clay-soft text-market-clay" role="alert">{error}</p>}
+            {!loading && !error && (
+                filteredProducts.length ? (
+                    <div className="grid grid-cols-1 gap-3 min-[22rem]:grid-cols-2 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
+                        {filteredProducts.map(product => <ProductCard key={product.id} product={product} />)}
+                    </div>
+                ) : (
+                    <p className="market-status">No products match your filters.</p>
+                )
+            )}
         </section>
     );
 }

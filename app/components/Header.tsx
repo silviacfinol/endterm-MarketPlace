@@ -13,24 +13,27 @@ export default function Header() {
         router.push('/login');
     }
     return (
-        <header className="bg-blue-600 text-white p-4 flex justify-between items-center shadow-md">
-            <h1 className="text-xl font-bold">
-                <Link href="/" className="hover:text-gray-300">
-                    MarketPlace
+        <header className="border-b border-market-line bg-market-canvas">
+            <nav className="mx-auto w-full max-w-[82rem] px-4 sm:px-8 lg:px-12 flex min-h-17 flex-wrap items-center justify-between gap-x-5 gap-y-2 py-2" aria-label="Main navigation">
+                <Link href="/" className="inline-flex min-h-11 items-center gap-2.5 font-market-display text-xl font-bold tracking-tight sm:text-2xl">
+                    <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-market-olive text-base text-market-on-olive" aria-hidden="true">M</span>
+                    MarketLens
                 </Link>
-            </h1>
 
-            {state.isAuthenticated ? (
-                <div>
-                    Hola, {state.user?.username}!
-                    <button onClick={handleLogout} className="ml-4 bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded">
-                        Logout
-                    </button>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-medium sm:gap-x-6">
+                    <Link href="/#catalog" className="inline-flex min-h-11 items-center gap-2 font-medium text-market-muted hover:text-market-ink">Catalog</Link>
+                    {state.isAuthenticated ? (
+                        <>
+                            {state.user && <span className="text-sm text-market-muted">{state.user.username}</span>}
+                            <button type="button" className="market-button market-button-secondary" onClick={handleLogout}>
+                                Log out
+                            </button>
+                        </>
+                    ) : (
+                        <Link className="market-button market-button-secondary" href="/login">Sign in</Link>
+                    )}
                 </div>
-            ) : null}
-            {!state.isAuthenticated && (
-                <Link href="/login">Iniciar Sesión</Link>
-            )}
+            </nav>
         </header>
     );
 }

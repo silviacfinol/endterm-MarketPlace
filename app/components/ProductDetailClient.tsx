@@ -7,11 +7,11 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { Product } from "../types/products";
 import { API_URL } from "../lib/api";
-import styles from "./ProductDetailClient.module.css";
 
+// This variable was created using Codex. 
 const priceFormatter = new Intl.NumberFormat("en-US", {
     style: "currency",
-    currency: "USD",
+    currency: "EUR",
 });
 
 type Props = {
@@ -60,20 +60,20 @@ export default function ProductDetailClient({product}: Props) {
             }
 
             const updatedProduct: Pick<Product, "title" | "price"> = await response.json();
-            setCurrentProduct(previous => ({
-                ...previous,
-                title: updatedProduct.title,
-                price: updatedProduct.price,
-            }));
-            setTitle(updatedProduct.title);
-            setPrice(String(updatedProduct.price));
-            setMessage("Product updated successfully.");
-        } catch (error) { 
-            setError(
-                error instanceof Error ? error.message : "Unknown error"
-            );
-        } finally {
-            setLoading(false);
+                setCurrentProduct(previous => ({
+                    ...previous,
+                    title: updatedProduct.title,
+                    price: updatedProduct.price,
+                }));
+                setTitle(updatedProduct.title);
+                setPrice(String(updatedProduct.price));
+                setMessage("Product updated successfully.");
+            } catch (error) { 
+                setError(
+                    error instanceof Error ? error.message : "Unknown error"
+                );
+            } finally {
+                setLoading(false);
         }
     }
     
@@ -113,15 +113,15 @@ export default function ProductDetailClient({product}: Props) {
     }
     
     return (
-        <main className={styles.page}>
-            <Link href="/" className={styles.backLink}>
+        <main className="mx-auto w-full max-w-[82rem] px-4 sm:px-8 lg:px-12 grid gap-4 py-5 pb-12 sm:gap-5 sm:py-8 sm:pb-16">
+            <Link href="/#catalog" className="inline-flex min-h-11 items-center gap-2 font-medium text-market-muted hover:text-market-ink w-fit text-sm">
                 <span aria-hidden="true">←</span> Back to catalog
             </Link>
 
-            <article className={styles.product}>
-                <div className={styles.media}>
+            <article className="grid overflow-hidden rounded-3xl border border-market-line bg-market-surface md:grid-cols-2">
+                <div className="grid min-h-56 place-items-center bg-market-sand p-6 sm:min-h-72 md:min-h-96">
                     <Image
-                        className={styles.thumbnail}
+                        className="h-auto w-full max-w-80 object-contain"
                         src={currentProduct.thumbnail}
                         alt={currentProduct.title}
                         width={300}
@@ -129,12 +129,12 @@ export default function ProductDetailClient({product}: Props) {
                     />
                 </div>
 
-                <div className={styles.summary}>
-                    <p className={styles.category}>{currentProduct.category.replaceAll("-", " ")}</p>
-                    <h1>{currentProduct.title}</h1>
-                    <p className={styles.price}>{priceFormatter.format(currentProduct.price)}</p>
-                    <p className={styles.description}>{currentProduct.description}</p>
-                    <dl className={styles.facts}>
+                <div className="grid content-center gap-3 p-5 wrap-anywhere sm:p-8 lg:p-11">
+                    <p className="text-xs font-semibold tracking-wide text-market-muted capitalize">{currentProduct.category.replaceAll("-", " ")}</p>
+                    <h1 className="font-market-display text-3xl leading-tight tracking-tight sm:text-4xl">{currentProduct.title}</h1>
+                    <p className="text-2xl font-bold tabular-nums">{priceFormatter.format(currentProduct.price)}</p>
+                    <p className="max-w-prose leading-relaxed text-market-muted">{currentProduct.description}</p>
+                    <dl className="mt-3 grid grid-cols-2 gap-4 border-t border-market-line pt-4 text-sm">
                         <div>
                             <dt>Rating</dt>
                             <dd>{currentProduct.rating} / 5</dd>
@@ -148,10 +148,10 @@ export default function ProductDetailClient({product}: Props) {
             </article>
 
             {state.isAuthenticated && (
-                <section className={styles.editor} aria-labelledby="edit-product-title">
-                    <h2 id="edit-product-title">Edit product</h2>
-                    <form className={styles.form} onSubmit={handleUpdate}>
-                        <label className={styles.field}>
+                <section className="rounded-2xl border border-market-line bg-market-surface p-5 sm:p-7" aria-labelledby="edit-product-title">
+                    <h2 className="mb-4 font-market-display text-2xl tracking-tight" id="edit-product-title">Edit product</h2>
+                    <form className="grid gap-4 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]" onSubmit={handleUpdate}>
+                        <label className="market-field">
                             Title
                             <input
                                 value={title}
@@ -160,7 +160,7 @@ export default function ProductDetailClient({product}: Props) {
                                 required
                             />
                         </label>
-                        <label className={styles.field}>
+                        <label className="market-field">
                             Price
                             <input
                                 type="number"
@@ -172,17 +172,17 @@ export default function ProductDetailClient({product}: Props) {
                                 required
                             />
                         </label>
-                        <div className={styles.actions}>
-                            <button className={styles.save} type="submit" disabled={loading}>
+                        <div className="flex flex-wrap gap-2 sm:col-span-2">
+                            <button className="market-button" type="submit" disabled={loading}>
                                 Save changes
                             </button>
-                            <button className={styles.delete} type="button" disabled={loading} onClick={handleDelete}>
+                            <button className="market-button market-button-danger" type="button" disabled={loading} onClick={handleDelete}>
                                 Delete product
                             </button>
                         </div>
                     </form>
-                    {error && <p className={styles.error} role="alert">{error}</p>}
-                    {message && <p className={styles.success} role="status">{message}</p>}
+                    {error && <p className="market-status mt-4 border-market-clay/35 bg-market-clay-soft text-market-clay" role="alert">{error}</p>}
+                    {message && <p className="market-status mt-4 bg-market-sage text-market-ink" role="status">{message}</p>}
                 </section>
             )}
         </main>

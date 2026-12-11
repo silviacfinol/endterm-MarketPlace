@@ -6,8 +6,8 @@ import Header from "./components/Header";
 
 
 export const metadata: Metadata = {
-  title: "MarketPlace - Practica Endterm",
-  description: "Catálogo e interfaz de productos con Next.js",
+  title: "MarketLens",
+  description: "Explore the MarketLens product catalog.",
 };
 
 export default function RootLayout({ 
@@ -15,7 +15,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode;}>) {
   return (
     <html lang="en">
-      <body>
+      <body className="min-h-screen bg-market-canvas font-sans text-market-ink antialiased">
         <AuthProvider>
           <Header />
           {children}
