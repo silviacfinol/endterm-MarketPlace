@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { Product } from "../types/products";
 import { API_URL } from "../lib/api";
+import { useProductChange } from "../context/ProductChangesContext";
 
 // This variable was created using Codex. 
 const priceFormatter = new Intl.NumberFormat("en-US", {
@@ -20,10 +21,11 @@ type Props = {
 // Part of this function was coded and debugged using Codex //
 export default function ProductDetailClient({product}: Props) {
     const { state } = useAuth();
+    const { changes, updateProduct, deleteProduct } = useProductChange();
     
-    const [currentProduct, setCurrentProduct] = useState<Product>(product);
-    const [title, setTitle] = useState(product.title);
-    const [price, setPrice] = useState(String(product.price));
+    const currentProduct = changes[product.id] ?? product;
+    const [title, setTitle] = useState(currentProduct.title);
+    const [price, setPrice] = useState(String(currentProduct.price));
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
     const [message, setMessage] = useState('');
@@ -60,11 +62,16 @@ export default function ProductDetailClient({product}: Props) {
             }
 
             const updatedProduct: Pick<Product, "title" | "price"> = await response.json();
-                setCurrentProduct(previous => ({
-                    ...previous,
-                    title: updatedProduct.title,
-                    price: updatedProduct.price,
-                }));
+                
+            const newProduct: Product = {
+                ...currentProduct,
+                title: updatedProduct.title,
+                price: updatedProduct.price,
+
+            };
+
+            updateProduct(newProduct);
+
                 setTitle(updatedProduct.title);
                 setPrice(String(updatedProduct.price));
                 setMessage("Product updated successfully.");
@@ -100,6 +107,7 @@ export default function ProductDetailClient({product}: Props) {
                 throw new Error("Error deleting product");
             }
 
+            deleteProduct(currentProduct.id);
             router.push("/");
         } catch (err) {
             setError(
@@ -112,6 +120,16 @@ export default function ProductDetailClient({product}: Props) {
         }
     }
     
+    if(changes[product.id] === null) {
+        return (
+            <main className="mx-auto max-w-5xl p-8 text-center">
+                <h1 className="text-2xl font-bold">Product no longer available.</h1>
+                <p className="my-4">This product has been deleted.</p>
+                <Link href="/#catalog" className="market-button">Back to catalog</Link>
+            </main>
+        )
+    }
+
     return (
         <main className="mx-auto w-full max-w-[82rem] px-4 sm:px-8 lg:px-12 grid gap-4 py-5 pb-12 sm:gap-5 sm:py-8 sm:pb-16">
             <Link href="/#catalog" className="inline-flex min-h-11 items-center gap-2 font-medium text-market-muted hover:text-market-ink w-fit text-sm">

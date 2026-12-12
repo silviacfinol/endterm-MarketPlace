@@ -3,6 +3,7 @@ import ProductCard from "./ProductCard";
 import { useState, useMemo, useEffect } from "react";
 import type { Product, ProductsResponse } from "@/app/types/products";
 import { API_URL } from "../lib/api";
+import { useProductChange } from "../context/ProductChangesContext";
 
 type Props = {
     initialProducts: Product[];
@@ -17,6 +18,7 @@ export default function ProductsListClient({ initialProducts }: Props) {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const [hasInteracted, setHasInteracted] = useState(false);
+    const {changes} = useProductChange();
 
     useEffect(()=> {
         if(!hasInteracted) return;
@@ -66,9 +68,17 @@ export default function ProductsListClient({ initialProducts }: Props) {
         }
     }, [search, category, minPrice, maxPrice, hasInteracted]);
 
+    const visibleProducts = useMemo(() => {
+        return products.map(product => {
+            const change = changes[product.id];
+
+            return change === undefined ? product : change
+        }).filter((product): product is Product => product !== null);
+    }, [products, changes]);
+
     //product filter
     const filteredProducts = useMemo(()=> {
-        return products.filter(product => {
+        return visibleProducts.filter(product => {
             const matchesSeatch = product.title.toLowerCase().includes(search.toLowerCase().trim());
             const matchesCategory = category === "" || product.category === category;
             const matchesMinPrice = minPrice === "" || product.price >= Number(minPrice);
@@ -76,7 +86,7 @@ export default function ProductsListClient({ initialProducts }: Props) {
 
             return matchesSeatch && matchesCategory && matchesMinPrice && matchesMaxPrice;
         });
-    }, [products, search, category, minPrice, maxPrice]);
+    }, [visibleProducts, search, category, minPrice, maxPrice]);
     return (
         <section className="scroll-mt-5 pt-8 sm:pt-11" id="catalog" aria-labelledby="catalog-title">
             <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">

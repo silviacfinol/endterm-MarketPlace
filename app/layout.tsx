@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { AuthProvider } from "./context/AuthContext";
 import Header from "./components/Header";
+import { ProductChangesProvider } from "./context/ProductChangesContext";
 
 
 export const metadata: Metadata = {
@@ -17,8 +18,10 @@ export default function RootLayout({
     <html lang="en">
       <body className="min-h-screen bg-market-canvas font-sans text-market-ink antialiased">
         <AuthProvider>
-          <Header />
-          {children}
+          <ProductChangesProvider>
+            <Header />
+            {children}
+          </ProductChangesProvider>
         </AuthProvider>
       </body>
     </html>
