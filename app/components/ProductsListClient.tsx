@@ -95,7 +95,7 @@ export default function ProductsListClient({ initialProducts }: Props) {
         });
     }, [visibleProducts, search, category, minPrice, maxPrice]);
     return (
-        <section className="scroll-mt-5 pt-8 sm:pt-11" id="catalog" aria-labelledby="catalog-title">
+        <section className="min-h-dvh scroll-mt-5 pt-8 sm:pt-11" id="catalog" aria-labelledby="catalog-title">
             <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                 <h2 className="font-market-display text-3xl leading-tight tracking-tight sm:text-4xl" id="catalog-title">Products</h2>
                 {!loading && !error && (
