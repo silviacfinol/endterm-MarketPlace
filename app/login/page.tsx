@@ -70,6 +70,8 @@ export default function LoginPage() {
                 },
             });
 
+            setUsername('');
+            setPasswordInput('');
             router.push('/');
         } catch (error: unknown) {
             if (error instanceof Error) {
