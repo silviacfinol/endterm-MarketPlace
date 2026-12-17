@@ -49,3 +49,7 @@ I started by reading the documentation for the tools in this project and buildin
 I used Codex mainly for styling, including CSS and Tailwind classes, because I wanted to spend more time on how the app works. I also asked for ideas when I got stuck on a feature. For example, Codex helped me use `Intl.NumberFormat` to display product prices in euros.
 
 I used AI to help test the app, investigate bugs, and understand what caused them. I'm still practicing tracing code in my head so I can get better at predicting how it will behave when it runs.
+
+## Video demonstration
+Link: https://youtu.be/0Gp_3VHaj5w
+Note: At the end of the video I noticed a bug which caused the appeareance of the username and password credentials. I fixed it shortly after. 
