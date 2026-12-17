@@ -4,9 +4,18 @@ import { API_URL } from "@/app/lib/api";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
+//==============================
+//         Data type
+//==============================
+
 type Props = {
     params: Promise<{ id: string}>;
 };
+
+//==============================
+//   Product Page Component
+//==============================
+// -->The structure was created by me. The tailwind classes were inserted by Codex
 
 export default function ProductPage({ params }: Props) {
     return (
@@ -20,6 +29,9 @@ export default function ProductPage({ params }: Props) {
     )
 }
 
+//==============================
+// Product Details Server Component
+//==============================
 async function ProductDetails({ params }: Props) {
     const {id} = await params;
     

@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MarketLens
 
-## Getting Started
+MarketLens is a demo marketplace built with Next.js, React, TypeScript, and Tailwind CSS. Visitors can browse products from DummyJSON, search by name, filter by category and price, and view product details. The app is for anyone exploring a sample catalog and for students or developers who want to try signing in and managing products with a demo API.
 
-First, run the development server:
+## Run locally
+
+### Requirements
+
+- Node.js 24 LTS
+- pnpm 12.14.0, the version specified in `package.json`
+- Internet access to install dependencies and reach DummyJSON
+
+### 1. Install dependencies
+
+After cloning or downloading the repository, open a terminal in the folder containing `package.json` and install the dependencies.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install --frozen-lockfile
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Configure the API URL
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Create a `.env.local` file next to `package.json` and add this line.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```dotenv
+NEXT_PUBLIC_API_URL=https://dummyjson.com
+```
 
-## Learn More
+`NEXT_PUBLIC_API_URL` sets the base URL for product and sign-in requests. The app uses `https://dummyjson.com` by default if the variable is omitted.
 
-To learn more about Next.js, take a look at the following resources:
+### 3. Start the development server
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+pnpm dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Open the catalog at [http://localhost:3000](http://localhost:3000).
 
-## Deploy on Vercel
+## Try signing in
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Select **Sign in** and use the public demo account `emilys` with the password `emilyspass`. [DummyJSON authentication documentation](https://dummyjson.com/docs/auth)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Once signed in, open a product to edit its title or price, or delete it from the demo catalog. DummyJSON simulates these changes. MarketLens keeps them in memory, so they reset when you refresh the page. [DummyJSON product documentation](https://dummyjson.com/docs/products)

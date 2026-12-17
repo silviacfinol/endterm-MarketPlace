@@ -4,10 +4,17 @@ import { useAuth } from '../context/AuthContext';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 
+//==============================
+//      Header Component
+//==============================
+// -->The structure was created by me. The tailwind classes were inserted using Codex
+
 export default function Header() {
+    // Authentication and navigation
     const { state, logout } = useAuth();
     const router = useRouter();
 
+    // Logout handler
     function handleLogout() {
         logout();
         router.push('/login');

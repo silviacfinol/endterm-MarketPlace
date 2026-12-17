@@ -9,20 +9,33 @@ import type { Product } from "../types/products";
 import { API_URL } from "../lib/api";
 import { useProductChange } from "../context/ProductChangesContext";
 
+//==============================
+//       Price formatter 
+//==============================
+
 // This variable was created using Codex. 
 const priceFormatter = new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "EUR",
 });
 
+//==============================
+//         Data types 
+//==============================
 type Props = {
     product: Product;
 }
-// Part of this function was coded and debugged using Codex //
+
+//==============================
+//   Product Detail Component
+//==============================
+// -->Part of this function was coded and debugged using Codex //
 export default function ProductDetailClient({product}: Props) {
+    // Authentication and product changes
     const { state } = useAuth();
     const { changes, updateProduct, deleteProduct } = useProductChange();
     
+    // Current product and form state
     const currentProduct = changes[product.id] ?? product;
     const [title, setTitle] = useState(currentProduct.title);
     const [price, setPrice] = useState(String(currentProduct.price));
@@ -30,8 +43,10 @@ export default function ProductDetailClient({product}: Props) {
     const [error, setError] = useState('');
     const [message, setMessage] = useState('');
 
+    // Navigation
     const router = useRouter();
 
+    // Update product
     async function handleUpdate(event: SubmitEvent<HTMLFormElement>) {
         event.preventDefault();
         if (!state.isAuthenticated || !state.token || loading) return;
@@ -84,6 +99,7 @@ export default function ProductDetailClient({product}: Props) {
         }
     }
     
+    // Delete product
     async function handleDelete() {
         if (!state.isAuthenticated || !state.token || loading) return; 
         
@@ -120,6 +136,7 @@ export default function ProductDetailClient({product}: Props) {
         }
     }
     
+    // Deleted product view
     if(changes[product.id] === null) {
         return (
             <main className="mx-auto max-w-5xl p-8 text-center">

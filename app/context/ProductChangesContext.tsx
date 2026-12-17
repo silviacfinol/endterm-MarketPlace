@@ -4,9 +4,9 @@ import { createContext, useContext, useState } from "react";
 import type { ReactNode } from "react";
 import type { Product } from "../types/products";
 
-//=====================
-//     Data types
-//=====================
+//==============================
+//         Data types
+//==============================
 
 type ProductChanges = Partial<Record<number, Product | null>>;
 
@@ -16,15 +16,15 @@ interface ProductChangesContextType {
     deleteProduct: (id: number) => void;
 }
 
-//=====================
-//   Product Context
-//=====================
+//==============================
+//      Product Context
+//==============================
 
 const ProductChangesContext = createContext<ProductChangesContextType | undefined>(undefined);
 
-//=====================
-//  Product Provider
-//=====================
+//==============================
+//      Product Provider
+//==============================
 
 export function ProductChangesProvider({ children }: {children: ReactNode }) {
     const [changes, setChanges] = useState<ProductChanges>({});
@@ -48,9 +48,9 @@ export function ProductChangesProvider({ children }: {children: ReactNode }) {
     );
 }
 
-//=====================
-//     Custom Hook
-//=====================
+//==============================
+//        Custom Hook
+//==============================
 
 export function useProductChange() {
     const context = useContext(ProductChangesContext);

@@ -5,10 +5,17 @@ import type { Product, ProductsResponse } from "@/app/types/products";
 import { API_URL } from "../lib/api";
 import { useProductChange } from "../context/ProductChangesContext";
 
+//==============================
+//         Data type 
+//==============================
+
 type Props = {
     initialProducts: Product[];
 }
 
+//==============================
+//    Product List Component
+//==============================
 export default function ProductsListClient({ initialProducts }: Props) {
     const [products, setProducts] = useState<Product[]>(initialProducts);
     const [search, setSearch] = useState("");
@@ -76,7 +83,7 @@ export default function ProductsListClient({ initialProducts }: Props) {
         }).filter((product): product is Product => product !== null);
     }, [products, changes]);
 
-    //product filter
+    //Product filters
     const filteredProducts = useMemo(()=> {
         return visibleProducts.filter(product => {
             const matchesSeatch = product.title.toLowerCase().includes(search.toLowerCase().trim());
