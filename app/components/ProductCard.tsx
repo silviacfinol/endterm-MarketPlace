@@ -2,9 +2,17 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Product } from "@/app/types/products";
 
+//==============================
+//         Data types
+//==============================
+
 type ProductCardProps = {
     product: Product;
 };
+
+//==============================
+//   Product Card Component
+//==============================
 
 export default function ProductCard({ product } : ProductCardProps) {
     return (
