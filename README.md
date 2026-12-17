@@ -52,4 +52,4 @@ I used AI to help test the app, investigate bugs, and understand what caused the
 
 ## Video demonstration
 Link: https://youtu.be/0Gp_3VHaj5w
-Note: At the end of the video I noticed a bug which caused the appeareance of the username and password credentials. I fixed it shortly after. 
+Note: At the end of the video I noticed a bug which caused the appeareance of the username and password credentials. I fixed it shortly after. Also, the effect that caused the jump while applying filters was fixed. 
